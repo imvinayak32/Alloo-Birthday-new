@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --bg-dark: #000000;
+            --text-light: #ffffff;
+            --accent-red: #e53935; 
+            --text-shadow-red: 0 0 10px rgba(229, 57, 53, 0.7);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Utility classes */
+        .highlight { color: var(--accent-red); font-weight: bold; }
+        .shayari-text {
+            font-style: italic;
+            font-size: 1.4rem;
+            color: #ffcccc;
+            line-height: 1.8;
+            margin: 20px 0;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        /* Scroll Reveal Animation */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+            position: relative; 
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Section 1: The Zebra Scratch-Off */
+        #hero-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* The Full Screen Background Image */
+        .bg-image-container {
+            position: absolute;
+            inset: 0;
+            background-image: url('./alooo.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        /* A subtle dark overlay so the text stays readable on top of the photo */
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6); 
+            z-index: 1;
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            cursor: crosshair;
+        }
+
+        /* The Revealed Content under the black canvas */
+        .color-content {
+            position: relative;
+            z-index: 2; /* Sits above the image and overlay, below canvas */
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .color-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: var(--text-shadow-red), 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Arrow Button - Positioned relative to sit below the text */
+        .scroll-indicator {
+            position: relative;
+            margin-top: 40px; /* Adds space between text and button */
+            z-index: 2;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(229, 57, 53, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 10px rgba(229, 57, 53, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: bounce 2s infinite;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .scroll-indicator:hover {
+            background-color: rgba(229, 57, 53, 1);
+            transform: scale(1.05);
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: #ffffff;
+            stroke-width: 3;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        /* Section 2: 3 AM Audio Waves & Strength */
+        .wave-container {
+            display: flex;
+            gap: 6px;
+            margin: 30px 0;
+            height: 60px;
+            align-items: flex-end;
+        }
+
+        .wave {
+            width: 8px;
+            height: 20px;
+            background: var(--accent-red);
+            border-radius: 4px;
+            animation: pulse 1s infinite ease-in-out;
+            box-shadow: 0 0 10px var(--accent-red);
+        }
+
+        .wave:nth-child(2) { animation-delay: 0.2s; height: 40px; }
+        .wave:nth-child(3) { animation-delay: 0.4s; height: 60px; }
+        .wave:nth-child(4) { animation-delay: 0.1s; height: 35px; }
+        .wave:nth-child(5) { animation-delay: 0.5s; height: 50px; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.4); opacity: 0.5; }
+        }
+
+        /* Section 3: Heartbeat / MBBS / Dance */
+        .ekg-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        .ekg-line {
+            fill: none;
+            stroke: var(--accent-red);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .dancing-element {
+            font-size: 3rem;
+            margin-top: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Section 4: The Smile Polaroid */
+        .polaroid {
+            background: #fff;
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 15px 50px rgba(183, 28, 28, 0.4);
+            transform: rotate(-3deg);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            color: #111;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .polaroid:hover {
+            transform: rotate(2deg) scale(1.05);
+            box-shadow: 0 20px 60px rgba(183, 28, 28, 0.6);
+        }
+
+        .polaroid img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            background-color: #333; 
+            display: block;
+        }
+        
+        .polaroid h3 {
+            font-family: 'Courier New', Courier, monospace; 
+            margin: 15px 0 0 0;
+            font-size: 1.5rem;
+        }
+
+        /* Section 5: Finale */
+        .cake-btn {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.3s;
+            user-select: none;
+            margin: 20px 0;
+            filter: drop-shadow(0 0 10px rgba(229, 57, 53, 0.5));
+        }
+
+        .cake-btn:hover {
+            filter: drop-shadow(0 0 20px rgba(229, 57, 53, 1));
+        }
+
+        .cake-btn:active {
+            transform: scale(0.9);
+        }
+
+        .hidden-wish {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 1.5s ease;
+        }
+
+        .hidden-wish.show {
+            opacity: 1;
+            max-height: 800px;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 650px;
+            color: #eee;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            text-shadow: var(--text-shadow-red);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section 1: The Zebra Scratch-Off -->
+    <div id="hero-container">
+        
+        <!-- The Background Image -->
+        <div class="bg-image-container"></div>
+        <!-- The Dark Overlay for Text Readability -->
+        <div class="bg-overlay"></div>
+
+        <!-- Hidden content that gets revealed when scratched -->
+        <div class="color-content">
+            <h1>Happy Birthday!</h1>
+            <p class="shayari-text">
+                You sent me a black & white picture, but <span class="highlight">this is how I see you</span>
+            </p>
+            
+            <!-- Button is now inside the revealed content, right below the text -->
+            <div class="scroll-indicator" id="scroll-btn" onclick="document.getElementById('section2').scrollIntoView({behavior: 'smooth'})">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- The Black Scratch Layer over top -->
+        <canvas id="scratch-canvas"></canvas>
+    </div>
+
+    <!-- Section 2: 3 AM Conversations -->
+    <div id="section2" class="section" style="background-color: #080000;">
+        <h2>The 3 AM Frequency</h2>
+        <div class="wave-container">
+            <div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>
+        </div>
+        <p>Four days. Endless hours. And one of the best listeners I’ve ever met.</p>
+        <p>You know alot about me, and honestly? I wouldn't have it any other way. Thank you for being honest!!</p>
+        
+        <p style="border-left: 2px solid var(--accent-red); padding-left: 20px; margin-top: 30px;">
+            <span class="highlight">Note:</span> I admire the AIIMS-doctor-to-be in you, but I admire the <span class="highlight">unshakable strength</span> in you even more. You are emotionally so strong, so resilient... and that makes you incredibly special. As you told me about your past and story, I was in awe of how you’ve handled everything with such grace and strength. It’s one of the many things I love about you.
+        </p>
+    </div>
+
+    <!-- Section 3: AIIMS & Dancing -->
+    <div class="section" style="background-color: #0c0000;">
+        <h2>Rhythm & Medicine 💃</h2>
+        <p>To the future doctor who never misses a beat.</p>
+        
+        <div class="ekg-container">
+            <svg viewBox="0 0 500 100">
+                <polyline class="ekg-line" points="0,50 150,50 170,20 190,90 210,30 230,50 350,50 370,10 390,80 410,50 500,50" />
+            </svg>
+        </div>
+
+        <p>Whether you are studying to save lives at AIIMS or dancing your heart out, you do it with so much passion. <span class="highlight">I love how deeply you care about your people as you said.</span></p>
+        
+        <div class="dancing-element">🎵✨🎵✨🎵✨🎵✨🎵✨🎵✨</div>
+    </div>
+
+    <!-- Section 4: The Smile -->
+    <div class="section" style="background-color: #080000;">
+        <div class="polaroid">
+            <img src="allo2.jpeg" alt="Her Photo">
+            <h3>That Smile.</h3>
+        </div>
+        <p style="margin-top: 30px;">I could talk about lot's of different things we’ve discussed... but honestly, I just love your smile, even when it's black and white. <br> <br> hahahahahaha Zebu!</p>
+    </div>
+
+    <!-- Section 5: The Finale & Final Shayari -->
+    <div class="section" style="background-color: #050000;">
+        <h2>Make a Wish</h2>
+        <p>Tap the cake to blow out the candle.</p>
+        <div class="cake-btn" id="cake-btn">🎂</div>
+        
+        <div class="hidden-wish" id="final-wish">
+            <h3 style="color: var(--accent-red); font-size: 2rem; text-shadow: var(--text-shadow-red);">Happiest Birthday to my Zebraaaaaaa.</h3>
+            
+            <p class="shayari-text" style="color: var(--accent-red);">
+                Tere husn ko parday ki zaroorat nahi,<br>
+                Kaun hosh mein rehta hai tujhe dekhne ke baad.<br>
+            </p>
+
+            <p style="margin: 0 auto 30px auto; font-family: sans-serif;">May this year give you infinite reasons to smile, dance, and be happy. Have the most amazing day ever. You deserve it.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Canvas Scratch-Off Logic ---
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // Draw the Dark "Zebra" Layer
+            ctx.fillStyle = '#111111'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw text over the scratch layer
+            ctx.font = "bold 26px Georgia, serif";
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.fillText("I teased you by calling you a Zebra...", canvas.width / 2, canvas.height / 2 - 20);
+            
+            ctx.font = "italic 18px Georgia, serif";
+            ctx.fillStyle = "#aaaaaa";
+            ctx.fillText("(Scratch the screen to reveal the truth)", canvas.width / 2, canvas.height / 2 + 25);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            // Prevent default zooming/scrolling while ACTIVELY scratching
+            if(e.cancelable) { e.preventDefault(); } 
+
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 75, 0, Math.PI * 2); 
+            ctx.fill();
+        }
+
+        canvas.addEventListener('mousedown', () => isDrawing = true);
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mousemove', scratch);
+        
+        canvas.addEventListener('touchstart', () => isDrawing = true);
+        canvas.addEventListener('touchend', () => isDrawing = false);
+        canvas.addEventListener('touchmove', scratch, { passive: false });
+
+        // --- NEW: Magic Click-Through for Hidden Arrow Button ---
+        // Since the canvas is physically on top, it steals taps. This catches taps on the canvas 
+        // and checks if they happened exactly over the revealed arrow button!
+        canvas.addEventListener('click', (e) => {
+            const btn = document.getElementById('scroll-btn');
+            if (!btn) return;
+            
+            const rect = btn.getBoundingClientRect();
+            // Add a generous 15px padding to make it easy to tap on mobile
+            const padding = 15; 
+            
+            if (e.clientX >= rect.left - padding && e.clientX <= rect.right + padding &&
+                e.clientY >= rect.top - padding && e.clientY <= rect.bottom + padding) {
+                document.getElementById('section2').scrollIntoView({behavior: 'smooth'});
+            }
+        });
+
+        // --- Scroll Escaper (Prevents getting stuck on canvas later) ---
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // If they scroll down, disable the canvas so it doesn't trap them
+                canvas.style.pointerEvents = 'none';
+            } else {
+                // If they go back to the top, let them scratch again
+                canvas.style.pointerEvents = 'auto';
+            }
+        });
+
+        // --- 2. Scroll Reveal Animation ---
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 }); 
+
+        sections.forEach(sec => observer.observe(sec));
+
+        // --- 3. Interactive Birthday Cake & Red Confetti ---
+        const cakeBtn = document.getElementById('cake-btn');
+        const finalWish = document.getElementById('final-wish');
+        let hasWished = false;
+
+        cakeBtn.addEventListener('click', () => {
+            if (hasWished) return;
+            hasWished = true;
+            
+            cakeBtn.textContent = '🎉';
+            finalWish.classList.add('show');
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#e53935', '#b71c1c', '#ffffff', '#ff6b6b', '#ffd700']; 
+            for(let i = 0; i < 100; i++) { 
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-20px';
+                conf.style.width = Math.random() * 8 + 4 + 'px';
+                conf.style.height = Math.random() * 18 + 8 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.zIndex = '9999';
+                conf.style.opacity = Math.random() + 0.2; 
+                conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                conf.style.transition = 'top 3s ease-in, transform 3s linear';
+                conf.style.boxShadow = `0 0 10px ${conf.style.backgroundColor}`;
+                
+                document.body.appendChild(conf);
+                
+                setTimeout(() => {
+                    conf.style.top = '100vh';
+                    conf.style.transform = `rotate(${Math.random() * 1080}deg)`; 
+                }, 10);
+                
+                setTimeout(() => conf.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
